@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-cream font-sans text-ink antialiased; overflow-x: hidden; }
+  h1, h2, h3, h4 { @apply font-serif text-forest; letter-spacing: -0.01em; }
+  ::selection { background: #d6ae7566; }
+  :focus-visible { outline: 3px solid #D6AE75; outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .section { @apply py-20 sm:py-24 lg:py-28; }
+  .eyebrow { @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-terra; }
+  .eyebrow::before { content: ""; @apply h-px w-8 bg-gold; }
+  .h-display { @apply text-[2.15rem] font-semibold leading-[1.1] sm:text-5xl lg:text-[3.6rem]; }
+  .h-section { @apply text-3xl font-semibold leading-tight sm:text-4xl lg:text-[2.75rem]; }
+  .lead { @apply text-base leading-relaxed text-ink/80 sm:text-lg; }
+
+  .btn { @apply relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-[15px] font-semibold transition-all duration-300 ease-out focus-visible:outline-gold; }
+  .btn-primary { @apply btn bg-terra text-white shadow-[0_10px_30px_-10px_rgba(145,69,34,0.6)] hover:-translate-y-0.5 hover:bg-terra-dark hover:shadow-[0_16px_36px_-10px_rgba(145,69,34,0.65)]; }
+  .btn-outline { @apply btn border border-forest/25 bg-white/60 text-forest backdrop-blur hover:-translate-y-0.5 hover:border-forest hover:bg-white; }
+  .btn-light { @apply btn bg-cream text-forest hover:-translate-y-0.5 hover:bg-white; }
+  .btn-ghost-light { @apply btn border border-white/40 text-white hover:-translate-y-0.5 hover:border-white hover:bg-white/10; }
+
+  .card { @apply rounded-3xl border border-beige bg-white shadow-soft; }
+  .link-underline { @apply relative; }
+  .link-underline::after { content: ""; @apply absolute -bottom-1 left-0 h-[2px] w-full origin-left scale-x-0 bg-gold transition-transform duration-300; }
+  .link-underline:hover::after, .link-underline[aria-current="page"]::after { @apply scale-x-100; }
+
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-forest; }
+  .field { @apply w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-[15px] text-ink shadow-sm transition placeholder:text-ink/40 focus:border-forest focus:outline-none focus:ring-4 focus:ring-sage/40; }
+  .field[aria-invalid="true"] { @apply border-red-600 focus:ring-red-200; }
+  .field-error { @apply mt-1.5 text-sm text-red-700; }
+  .choice { @apply flex cursor-pointer items-center gap-2 rounded-xl border border-forest/15 bg-white px-4 py-3 text-sm font-medium text-ink transition has-[:checked]:border-forest has-[:checked]:bg-sage-light has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-gold/50; }
+
+  .grain { background-image: radial-gradient(circle at 20% 20%, rgba(214,174,117,0.12), transparent 40%), radial-gradient(circle at 80% 0%, rgba(167,182,154,0.22), transparent 45%); }
+}
