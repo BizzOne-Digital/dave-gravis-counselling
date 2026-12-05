@@ -24,7 +24,7 @@ export function PrivacyDialog({ text, disclaimer, label = "Privacy information" 
             </button>
           </div>
           <p className="mt-4 whitespace-pre-line leading-relaxed text-ink/80">{text}</p>
-          <h3 className="mt-6 text-lg font-semibold">Not an emergency service</h3>
+          <h3 className="mt-6 text-lg font-semibold">Scope of practice</h3>
           <p className="mt-2 leading-relaxed text-ink/80">{disclaimer}</p>
         </div>
       </dialog>

@@ -39,12 +39,12 @@ export default async function ServicesPage() {
 
       {services.map((sv, i) => {
         const reverse = i % 2 === 1;
-        const interest = sv.slug.includes("spirit") ? "spiritual" : sv.slug.includes("relation") ? "relationship" : "not-sure";
+        const interest = sv.slug.includes("spirit") ? "spiritual" : sv.slug.includes("relation") ? "relationship" : sv.slug.includes("family") ? "family" : "not-sure";
         return (
           <section key={sv.slug} id={sv.slug} className={cn("section scroll-mt-32", reverse && "bg-sage-light/60")}>
             <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
               <ImageReveal className={cn("relative aspect-[4/3] overflow-hidden rounded-[28px] shadow-lift", reverse && "lg:order-2")}>
-                <Image src={resolveImage(sv.image, interest === "spiritual" ? IMG.spiritual : IMG.relationship)} alt={interest === "spiritual" ? "A person meditating peacefully at sunrise" : "Hands forming a heart shape against a sunset"} fill sizes="(min-width:1024px) 600px, 92vw" className="object-cover" />
+                <Image src={resolveImage(sv.image, interest === "spiritual" ? IMG.spiritual : IMG.relationship)} alt="" fill sizes="(min-width:1024px) 600px, 92vw" className="object-cover" />
               </ImageReveal>
               <Reveal dir={reverse ? "left" : "right"}>
                 <span className="grid h-14 w-14 place-items-center rounded-2xl bg-forest text-gold"><Icon name={sv.icon} className="h-7 w-7" /></span>

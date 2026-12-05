@@ -98,10 +98,20 @@ export function QuoteForm({ phone, defaultPackage, defaultInterest }: { phone: s
         Please don’t include confidential or sensitive information (such as health details or personal relationship history) in this form. We’ll discuss your situation privately once we connect.
       </p>
 
+      <details className="rounded-2xl border border-forest/15 bg-white p-4 text-sm leading-relaxed text-ink/80" open>
+        <summary className="cursor-pointer font-semibold text-forest">Acknowledgment of Scope of Practice</summary>
+        <p className="mt-3">By booking a session with Dave Gravis Counselling or Two of Us Coaching, I understand and acknowledge the following:</p>
+        <ul className="mt-3 space-y-2">
+          <li><strong className="text-forest">Non-clinical services:</strong> All sessions consist solely of faith-based spiritual counselling and relationship/life coaching. Neither Dave Gravis nor Marni Oswald provides psychotherapy, clinical counselling, social work services, or medical/mental health diagnosis or treatment.</li>
+          <li><strong className="text-forest">Retired social worker status:</strong> Dave Gravis is a retired social worker and does not hold an active certificate of registration with the Ontario College of Social Workers and Social Service Workers (OCSWSSW).</li>
+          <li><strong className="text-forest">Client responsibility &amp; crisis support:</strong> Coaching and spiritual guidance are not a substitute for professional medical, psychiatric, or psychological care. If I am experiencing a mental health crisis or require clinical therapy, I agree to seek support from a licensed healthcare provider or local crisis service (call 911, or call or text 9-8-8).</li>
+        </ul>
+      </details>
+
       <div>
         <label className="flex items-start gap-3 text-sm leading-relaxed text-ink/85">
           <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-forest" {...register("consent")} aria-invalid={errors.consent ? true : undefined} aria-describedby={errors.consent ? "consent-err" : undefined} />
-          I agree to be contacted about my request and understand that submitting this form does not confirm an appointment. <span aria-hidden className="text-terra">*</span>
+          I have read, understood, and agree to the Scope of Practice above. I agree to be contacted about my request and understand that submitting this form does not confirm an appointment. <span aria-hidden className="text-terra">*</span>
         </label>
         <FieldError id="consent-err" msg={errors.consent?.message} />
       </div>

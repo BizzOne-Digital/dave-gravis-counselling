@@ -17,9 +17,10 @@ export const QUOTE_PACKAGES = [
 ] as const;
 
 export const INTERESTS = [
-  { value: "spiritual", label: "Spiritual Counselling" },
-  { value: "relationship", label: "Relationship Coaching" },
-  { value: "both", label: "Both" },
+  { value: "relationship", label: "Couples & Relationship Coaching" },
+  { value: "spiritual", label: "Individual Spiritual Counselling" },
+  { value: "family", label: "Family Dynamics Coaching" },
+  { value: "both", label: "More than one" },
   { value: "not-sure", label: "Not Sure Yet" },
 ] as const;
 

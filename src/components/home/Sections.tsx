@@ -53,17 +53,17 @@ export function CoreServices({ d, services }: { d: PageData; services: ServiceDT
     <section className="section relative bg-gradient-to-b from-cream via-beige/50 to-cream">
       <div className="container-x">
         <Reveal><SectionHeading eyebrow={d.servicesEyebrow as string} title={d.servicesTitle as string} text={d.servicesText as string} center /></Reveal>
-        <div className="mt-16 grid gap-8 lg:grid-cols-2">
+        <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.slug} dir={i % 2 ? "right" : "left"}>
               <article className="group flex h-full flex-col overflow-hidden rounded-[32px] border border-beige bg-white shadow-soft transition duration-500 hover:-translate-y-1 hover:shadow-lift">
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image src={s.image} alt={s.title === "Spiritual Counselling" ? "A person meditating peacefully at sunrise" : "Hands forming a heart shape against a sunset"} fill sizes="(min-width:1024px) 600px, 92vw" className="object-cover transition duration-[1.2s] group-hover:scale-105" />
+                  <Image src={s.image} alt="" fill sizes="(min-width:1280px) 420px, (min-width:768px) 46vw, 92vw" className="object-cover transition duration-[1.2s] group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/50 to-transparent" />
                   <span className="absolute bottom-5 left-6 grid h-14 w-14 place-items-center rounded-2xl bg-cream text-forest shadow-lift"><Icon name={s.icon} className="h-7 w-7" /></span>
                 </div>
                 <div className="flex flex-1 flex-col p-7 sm:p-9">
-                  <h3 className="text-3xl font-semibold">{s.title}</h3>
+                  <h3 className="text-2xl font-semibold sm:text-[1.7rem]">{s.title}</h3>
                   <p className="mt-4 leading-relaxed text-ink/80">{s.description}</p>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {s.points.map((p) => <li key={p} className="rounded-full bg-sage-light px-3.5 py-1.5 text-sm text-forest">{p}</li>)}

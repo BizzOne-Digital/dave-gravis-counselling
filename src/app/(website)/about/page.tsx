@@ -21,7 +21,7 @@ export async function generateMetadata() {
     path: "/about",
     title: "About Us — Faith-Informed Relationship Coaching in Canada",
     description:
-      "Meet Dave Gravis and Marni Oswald, Certified Relationship Coaches offering faith-informed spiritual counselling and relationship coaching online across Canada since 2015.",
+      "Meet Dave Gravis and Marni Oswald, a husband-and-wife team of Certified Relationship Coaches offering faith-based couples coaching and spiritual counselling online and in Hamilton, Ontario.",
   });
 }
 
@@ -56,7 +56,7 @@ export default async function AboutPage() {
 
       <section className="section">
         <div className="container-x">
-          <Split eyebrow="Who We Are" title={d.introTitle as string} text={d.introText as string} image={img("introImage", IMG.couplesBikes)} alt="A couple holding hands while riding bicycles at sunset" />
+          <Split eyebrow="Who We Are" title={d.introTitle as string} text={d.introText as string} image={img("introImage", IMG.couplesBikes)} alt="Dave Gravis and Marni Oswald together on the beach" />
         </div>
       </section>
 
@@ -81,8 +81,8 @@ export default async function AboutPage() {
       <section className="section relative overflow-hidden">
         <Ring className="-right-24 top-10 h-80 w-80" />
         <div className="container-x">
-          <Reveal><SectionHeading eyebrow="Meet Your Coaches" title="Dave Gravis & Marni Oswald" text="Both Dave and Marni are Certified Relationship Coaches. Sessions can be with Dave, Marni, or both." center /></Reveal>
-          <Stagger className="mx-auto mt-14 grid max-w-4xl gap-8 sm:grid-cols-2">
+          <Reveal><SectionHeading eyebrow="Meet Your Coaches" title="Dave Gravis & Marni Oswald" text="A husband-and-wife coaching team. Couples can work jointly with Dave and Marni, or individually with either coach." center /></Reveal>
+          <Stagger className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-2">
             {coaches.map((c) => <StaggerItem key={c.slug}><CoachCard c={c} full /></StaggerItem>)}
           </Stagger>
         </div>
@@ -97,6 +97,17 @@ export default async function AboutPage() {
               <div>
                 <h2 className="text-3xl font-semibold">{d.certTitle as string}</h2>
                 <p className="mt-3 leading-relaxed text-ink/80">{d.certText as string}</p>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  {[
+                    { src: IMG.certRelationship, alt: "Certificate of Good Standing: David Edward Gravis, Certified Relationship Coach" },
+                    { src: IMG.certSpirit, alt: "Certificate of Good Standing: David Edward Gravis, Master SPIRIT LIFE Coach" },
+                  ].map((c) => (
+                    <a key={c.src} href={c.src} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-2xl border border-beige bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
+                      <Image src={c.src} alt={c.alt} width={1179} height={832} sizes="(min-width:640px) 380px, 90vw" className="h-auto w-full" />
+                      <span className="sr-only">(opens full size in a new tab)</span>
+                    </a>
+                  ))}
+                </div>
                 {certCoaches.length > 0 && (
                   <ul className="mt-5 flex flex-wrap gap-3">
                     {certCoaches.map((c) => (
@@ -111,6 +122,24 @@ export default async function AboutPage() {
               </div>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* Our story — real photos */}
+      <section className="pb-20 sm:pb-24">
+        <div className="container-x">
+          <Reveal><SectionHeading eyebrow="Our Story" title="Building a Marriage, Together" text="As a husband-and-wife team, we bring both male and female perspectives — and our own shared journey — into every conversation." center /></Reveal>
+          <Stagger className="mt-12 grid gap-5 sm:grid-cols-3">
+            {[
+              { src: IMG.wedding, alt: "Dave and Marni cutting their wedding cake", ratio: "aspect-[4/5]" },
+              { src: IMG.beach, alt: "Dave and Marni together on the beach", ratio: "aspect-[4/5]" },
+              { src: IMG.rocks, alt: "Dave and Marni sharing a moment outdoors", ratio: "aspect-[4/5]" },
+            ].map((p) => (
+              <StaggerItem key={p.src} className={`relative overflow-hidden rounded-[24px] shadow-soft ${p.ratio}`}>
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width:640px) 33vw, 92vw" className="object-cover transition duration-700 hover:scale-105" />
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </section>
 
