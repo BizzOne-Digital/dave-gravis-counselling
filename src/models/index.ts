@@ -62,6 +62,8 @@ const ServiceSchema = new Schema(
   {
     slug: { type: String, required: true, unique: true },
     title: { type: String, required: true },
+    provider: String,
+    price: String,
     icon: { type: String, default: "sprout" },
     shortDescription: String,
     description: String,
@@ -78,6 +80,7 @@ const ServiceSchema = new Schema(
 const CoachingPackageSchema = new Schema(
   {
     slug: { type: String, required: true, unique: true },
+    group: { type: String, enum: ["free", "solo", "joint"], default: "solo", index: true },
     name: { type: String, required: true },
     icon: { type: String, default: "sprout" },
     priceLabel: { type: String, required: true },
@@ -90,11 +93,6 @@ const CoachingPackageSchema = new Schema(
     features: [String],
     ctaLabel: String,
     featured: { type: Boolean, default: false },
-    compareIntake: String,
-    compareExercises: String,
-    compareSupport: String,
-    compareReviews: String,
-    comparePriority: String,
     order: { type: Number, default: 0, index: true },
     enabled: { type: Boolean, default: true },
   },
@@ -139,6 +137,7 @@ const InquirySchema = new Schema(
     package: String,
     sessionType: String,
     contactMethod: String,
+    timezone: String,
     subject: String,
     message: String,
     emailSent: { type: Boolean, default: false },

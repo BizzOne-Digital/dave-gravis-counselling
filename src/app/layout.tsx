@@ -8,7 +8,7 @@ const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans", display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Two of Us Coaching", template: "%s | Two of Us Coaching" },
+  title: { default: "Dave Gravis Counselling", template: "%s | Dave Gravis Counselling" },
   icons: { icon: "/icon.svg" },
 };
 

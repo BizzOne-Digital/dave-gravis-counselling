@@ -15,6 +15,8 @@ export const COLLECTION_FIELDS: Record<string, { title: string; titleField: stri
     folder: "pages",
     fields: [
       { name: "title", label: "Title", type: "text" },
+      { name: "provider", label: "Who (e.g. Dave Gravis — Solo)", type: "text" },
+      { name: "price", label: "Price line (e.g. $75 CAD per 60-minute session)", type: "text" },
       { name: "icon", label: "Icon", type: "select", options: ICON_NAMES },
       { name: "shortDescription", label: "Short description (cards & SEO)", type: "textarea", rows: 2 },
       { name: "description", label: "Main description", type: "textarea", rows: 5 },
@@ -30,6 +32,7 @@ export const COLLECTION_FIELDS: Record<string, { title: string; titleField: stri
     titleField: "name",
     folder: "products",
     fields: [
+      { name: "group", label: "Group", type: "select", options: ["free", "solo", "joint"], help: "free = discovery call · solo = Dave Gravis Counselling · joint = Two of Us Coaching" },
       { name: "name", label: "Package name", type: "text" },
       { name: "icon", label: "Icon", type: "select", options: ICON_NAMES },
       { name: "priceLabel", label: "Price label (CAD shown automatically)", type: "text", help: "e.g. $100 or $400–$600" },
@@ -42,11 +45,6 @@ export const COLLECTION_FIELDS: Record<string, { title: string; titleField: stri
       { name: "description", label: "Description", type: "textarea", rows: 3 },
       { name: "features", label: "Included features", type: "list", rows: 7 },
       { name: "featured", label: "Highlight this package", type: "checkbox" },
-      { name: "compareIntake", label: "Comparison: intake / assessment", type: "text", help: "Leave blank if not included." },
-      { name: "compareExercises", label: "Comparison: personalized exercises", type: "text" },
-      { name: "compareSupport", label: "Comparison: between-session support", type: "text" },
-      { name: "compareReviews", label: "Comparison: progress reviews", type: "text" },
-      { name: "comparePriority", label: "Comparison: priority scheduling", type: "text" },
       ...base,
     ],
   },
@@ -99,7 +97,9 @@ export const PAGE_LABELS: Record<string, string> = {
   home: "Home",
   about: "About Us",
   services: "Services",
-  quote: "Get a Quote",
+  pricing: "Pricing & Packages",
+  faq: "FAQ",
+  quote: "Book a Consultation",
   contact: "Contact",
 };
 

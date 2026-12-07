@@ -1,8 +1,8 @@
-# Two of Us Coaching — Website & Admin Dashboard
+# Dave Gravis Counselling (Home of Two of Us Coaching) — Website & Admin Dashboard
 
 Next.js 15 (App Router) · TypeScript · Tailwind CSS · MongoDB/Mongoose · Framer Motion · Vercel-ready.
 
-Public pages: `/`, `/about`, `/services`, `/get-a-quote`, `/contact`
+Public pages: `/`, `/about`, `/services`, `/pricing`, `/faq`, `/contact`, plus the consultation form at `/get-a-quote`
 Admin: `/admin` (login at `/admin/login`)
 
 ---

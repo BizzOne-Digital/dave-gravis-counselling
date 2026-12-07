@@ -1,5 +1,5 @@
 import { Hero } from "@/components/home/Hero";
-import { Welcome, CoreServices, HowWeWork, Packages, Coaches, WhyChooseUs } from "@/components/home/Sections";
+import { Welcome, CoreServices, HowWeWork, CoCoaching, PricingSummary, Coaches, WhyChooseUs } from "@/components/home/Sections";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { CtaBanner } from "@/components/shared/CtaBanner";
 import { SectionHeading } from "@/components/shared/Decor";
@@ -41,8 +41,9 @@ export default async function HomePage() {
       <Hero d={page} inset={page.welcomeImage as string} />
       <Welcome d={page} />
       <CoreServices d={page} services={services.map((x) => ({ ...x, image: resolveImage(x.image, x.slug.includes("spirit") ? IMG.spiritual : IMG.relationship) }))} />
+      <CoCoaching d={{ ...page, coCoachImage: resolveImage(page.coCoachImage as string, IMG.beach) }} />
       <HowWeWork d={page} />
-      <Packages eyebrow={page.packagesEyebrow as string} title={page.packagesTitle as string} text={page.packagesText as string} packages={packages} />
+      <PricingSummary d={page} packages={packages} />
       <Coaches d={page} coaches={coaches} />
       <WhyChooseUs d={page} />
       <section className="section">

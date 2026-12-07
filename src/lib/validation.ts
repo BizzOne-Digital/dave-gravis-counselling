@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { QUOTE_PACKAGES, INTERESTS } from "@/config/site";
+import { QUOTE_PACKAGES, INTERESTS, TIMEZONES } from "@/config/site";
 
 const phoneRe = /^[+()\d\s.-]{7,20}$/;
 const name = z.string().trim().min(2, "Please enter your name").max(100);
@@ -13,8 +13,9 @@ export const consultationSchema = z.object({
   phone: z.string().trim().regex(phoneRe, "Please enter a valid phone number"),
   interest: z.enum(INTERESTS.map((i) => i.value) as [string, ...string[]], { error: "Please choose an option" }),
   package: z.enum(QUOTE_PACKAGES.map((p) => p.value) as [string, ...string[]], { error: "Please choose an option" }),
-  sessionType: z.enum(["individual", "couple"], { error: "Please choose a session type" }),
-  contactMethod: z.enum(["phone", "email"], { error: "Please choose a contact method" }),
+  sessionType: z.enum(["individual", "couple", "family"], { error: "Please choose who the sessions are for" }),
+  contactMethod: z.enum(["phone", "text", "email"], { error: "Please choose a contact method" }),
+  timezone: z.enum(TIMEZONES.map((t) => t.value) as [string, ...string[]], { error: "Please choose your time zone" }),
   message: z.string().trim().max(600, "Please keep your message under 600 characters").optional().or(z.literal("")),
   consent,
   ...spam,
@@ -57,6 +58,8 @@ export const collectionSchemas = {
   services: z.object({
     ...base,
     title: z.string().trim().min(2).max(120),
+    provider: str(120),
+    price: str(120),
     icon: str(30),
     shortDescription: str(500),
     description: str(3000),
@@ -67,6 +70,7 @@ export const collectionSchemas = {
   }),
   packages: z.object({
     ...base,
+    group: z.enum(["free", "solo", "joint"]).optional().default("solo"),
     name: z.string().trim().min(2).max(120),
     icon: str(30),
     priceLabel: z.string().trim().min(1).max(40),
@@ -79,11 +83,6 @@ export const collectionSchemas = {
     features: list,
     ctaLabel: str(60),
     featured: z.boolean().optional().default(false),
-    compareIntake: str(200),
-    compareExercises: str(200),
-    compareSupport: str(200),
-    compareReviews: str(200),
-    comparePriority: str(200),
   }),
   coaches: z.object({
     ...base,

@@ -18,7 +18,7 @@ export async function generateMetadata() {
   return pageMeta({
     s,
     path: "/get-a-quote",
-    title: "Request a Free Consultation — Online Coaching Canada",
+    title: "Book a Free Consultation — Online Counselling & Co-Coaching",
     description:
       "Request a free consultation for online relationship coaching or spiritual counselling. Serving individuals and couples across Canada via private Zoom sessions.",
   });

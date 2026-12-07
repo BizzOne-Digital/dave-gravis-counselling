@@ -10,7 +10,7 @@ export default async function LoginPage() {
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-lift sm:p-10">
         <HeartsMark className="h-10 w-12 text-forest" />
         <h1 className="mt-5 font-serif text-3xl font-semibold">Admin sign in</h1>
-        <p className="mb-8 mt-2 text-sm text-ink/70">Two of Us Coaching dashboard</p>
+        <p className="mb-8 mt-2 text-sm text-ink/70">Dave Gravis Counselling &amp; Two of Us Coaching</p>
         <LoginForm />
       </div>
     </main>

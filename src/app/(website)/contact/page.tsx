@@ -17,7 +17,7 @@ export async function generateMetadata() {
     s,
     path: "/contact",
     title: "Contact Us — Online Relationship & Spiritual Coaching",
-    description: `Call ${s.phone} or send a message to Two of Us Coaching. Private online coaching sessions via Zoom for individuals and couples across Canada.`,
+    description: `Call ${s.phone} or send a message to Dave Gravis Counselling & Two of Us Coaching. 100% online sessions via Zoom for individuals and couples across Canada.`,
   });
 }
 
@@ -64,7 +64,7 @@ export default async function ContactPage() {
               <FileText className="h-6 w-6 text-terra" aria-hidden />
               <p className="mt-3 font-semibold text-forest">Looking to start coaching?</p>
               <p className="mt-1 text-sm text-ink/75">Use our short request form to tell us what kind of support you’re looking for.</p>
-              <Link href="/get-a-quote" className="btn-primary mt-5 !min-h-[44px] text-sm">Get a Quote</Link>
+              <Link href="/get-a-quote?package=free-consultation" className="btn-primary mt-5 !min-h-[44px] text-sm">Book a Free Consultation</Link>
             </StaggerItem>
           </Stagger>
 

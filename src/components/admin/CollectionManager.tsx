@@ -66,7 +66,7 @@ export function CollectionManager({ name }: { name: "services" | "packages" | "c
     load();
   }
 
-  const blank = () => Object.fromEntries(cfg.fields.map((f) => [f.name, f.type === "list" ? [] : f.type === "checkbox" ? f.name === "enabled" : f.type === "number" ? (f.name === "order" ? (items?.length || 0) + 1 : 0) : ""]));
+  const blank = () => Object.fromEntries(cfg.fields.map((f) => [f.name, f.type === "list" ? [] : f.type === "checkbox" ? f.name === "enabled" : f.type === "select" ? f.options?.[0] ?? "" : f.type === "number" ? (f.name === "order" ? (items?.length || 0) + 1 : 0) : ""]));
 
   return (
     <div>

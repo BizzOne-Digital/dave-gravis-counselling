@@ -82,7 +82,7 @@ export function InquiryManager() {
                   <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
                     {[
                       ["Email", it.email], ["Phone", it.phone], ["Interested in", it.interest], ["Package", it.package],
-                      ["Session type", it.sessionType], ["Preferred contact", it.contactMethod], ["Subject", it.subject],
+                      ["Sessions for", it.sessionType], ["Preferred contact", it.contactMethod], ["Time zone", it.timezone], ["Subject", it.subject],
                       ["Email notification", it.emailSent ? "Sent" : "Not sent (SMTP off or failed)"],
                     ].filter(([, v]) => v).map(([k, v]) => (
                       <div key={k}><dt className="text-xs font-semibold uppercase tracking-wide text-ink/50">{k}</dt><dd className="break-words text-ink">{v}</dd></div>

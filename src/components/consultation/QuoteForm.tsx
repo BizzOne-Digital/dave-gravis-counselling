@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ShieldAlert } from "lucide-react";
 import { consultationSchema, type ConsultationInput } from "@/lib/validation";
-import { INTERESTS, QUOTE_PACKAGES } from "@/config/site";
+import { INTERESTS, QUOTE_PACKAGES, TIMEZONES } from "@/config/site";
 import { useInquirySubmit } from "@/hooks/useInquirySubmit";
 import { FieldError, SubmitButton, FormError, SuccessCard, Honeypot } from "./FormBits";
 
@@ -52,7 +52,7 @@ export function QuoteForm({ phone, defaultPackage, defaultInterest }: { phone: s
           <FieldError id="phone-err" msg={errors.phone?.message} />
         </div>
         <div>
-          <label htmlFor="interest" className="field-label">Interested In <span aria-hidden className="text-terra">*</span></label>
+          <label htmlFor="interest" className="field-label">Service Preference <span aria-hidden className="text-terra">*</span></label>
           <select id="interest" className="field" {...register("interest")} {...err("interest")}>
             <option value="">Select an option</option>
             {INTERESTS.map((i) => <option key={i.value} value={i.value}>{i.label}</option>)}
@@ -60,7 +60,7 @@ export function QuoteForm({ phone, defaultPackage, defaultInterest }: { phone: s
           <FieldError id="interest-err" msg={errors.interest?.message} />
         </div>
         <div>
-          <label htmlFor="package" className="field-label">Preferred Package <span aria-hidden className="text-terra">*</span></label>
+          <label htmlFor="package" className="field-label">Preferred Option <span aria-hidden className="text-terra">*</span></label>
           <select id="package" className="field" {...register("package")} {...err("package")}>
             <option value="">Select an option</option>
             {QUOTE_PACKAGES.map((i) => <option key={i.value} value={i.value}>{i.label}</option>)}
@@ -69,19 +69,30 @@ export function QuoteForm({ phone, defaultPackage, defaultInterest }: { phone: s
         </div>
       </div>
 
+      <div>
+        <label htmlFor="timezone" className="field-label">Your Time Zone <span aria-hidden className="text-terra">*</span></label>
+        <select id="timezone" className="field" {...register("timezone")} {...err("timezone")}>
+          <option value="">Select your time zone</option>
+          {TIMEZONES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+        </select>
+        <FieldError id="timezone-err" msg={errors.timezone?.message} />
+      </div>
+
       <fieldset aria-describedby={errors.sessionType ? "sessionType-err" : undefined}>
-        <legend className="field-label">Session Type <span aria-hidden className="text-terra">*</span></legend>
-        <div className="grid grid-cols-2 gap-3">
-          <label className="choice"><input type="radio" value="individual" className="accent-forest" {...register("sessionType")} />Individual</label>
+        <legend className="field-label">Sessions Are For <span aria-hidden className="text-terra">*</span></legend>
+        <div className="grid grid-cols-3 gap-3">
+          <label className="choice"><input type="radio" value="individual" className="accent-forest" {...register("sessionType")} />Me</label>
           <label className="choice"><input type="radio" value="couple" className="accent-forest" {...register("sessionType")} />Couple</label>
+          <label className="choice"><input type="radio" value="family" className="accent-forest" {...register("sessionType")} />Family</label>
         </div>
         <FieldError id="sessionType-err" msg={errors.sessionType?.message} />
       </fieldset>
 
       <fieldset>
         <legend className="field-label">Preferred Contact Method <span aria-hidden className="text-terra">*</span></legend>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-3 gap-3">
           <label className="choice"><input type="radio" value="phone" className="accent-forest" {...register("contactMethod")} />Phone</label>
+          <label className="choice"><input type="radio" value="text" className="accent-forest" {...register("contactMethod")} />Text</label>
           <label className="choice"><input type="radio" value="email" className="accent-forest" {...register("contactMethod")} />Email</label>
         </div>
         <FieldError id="contactMethod-err" msg={errors.contactMethod?.message} />
@@ -102,8 +113,7 @@ export function QuoteForm({ phone, defaultPackage, defaultInterest }: { phone: s
         <summary className="cursor-pointer font-semibold text-forest">Acknowledgment of Scope of Practice</summary>
         <p className="mt-3">By booking a session with Dave Gravis Counselling or Two of Us Coaching, I understand and acknowledge the following:</p>
         <ul className="mt-3 space-y-2">
-          <li><strong className="text-forest">Non-clinical services:</strong> All sessions consist solely of faith-based spiritual counselling and relationship/life coaching. Neither Dave Gravis nor Marni Oswald provides psychotherapy, clinical counselling, social work services, or medical/mental health diagnosis or treatment.</li>
-          <li><strong className="text-forest">Retired social worker status:</strong> Dave Gravis is a retired social worker and does not hold an active certificate of registration with the Ontario College of Social Workers and Social Service Workers (OCSWSSW).</li>
+          <li><strong className="text-forest">Non-clinical services:</strong> All sessions consist solely of faith-based spiritual counselling and relationship/life coaching. Neither Dave Gravis nor Marni Oswald provides psychotherapy, clinical counselling, or medical/mental health diagnosis or treatment.</li>
           <li><strong className="text-forest">Client responsibility &amp; crisis support:</strong> Coaching and spiritual guidance are not a substitute for professional medical, psychiatric, or psychological care. If I am experiencing a mental health crisis or require clinical therapy, I agree to seek support from a licensed healthcare provider or local crisis service (call 911, or call or text 9-8-8).</li>
         </ul>
       </details>

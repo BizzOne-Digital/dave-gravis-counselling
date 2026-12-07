@@ -2,13 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check, Phone, CalendarHeart, Wifi, Mail, Laptop, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/shared/PageHero";
-import { SectionHeading } from "@/components/shared/Decor";
 import { Icon } from "@/components/shared/Icon";
-import { Packages } from "@/components/home/Sections";
-import { Comparison } from "@/components/services/Comparison";
 import { CtaBanner } from "@/components/shared/CtaBanner";
 import { Reveal, ImageReveal } from "@/components/animations/Reveal";
-import { getPackages, getPage, getServices, getSettings } from "@/lib/data";
+import { getPage, getServices, getSettings } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
 import { cn, paragraphs, resolveImage } from "@/lib/utils";
 import { IMG } from "@/config/defaults";
@@ -21,19 +18,19 @@ export async function generateMetadata() {
   return pageMeta({
     s,
     path: "/services",
-    title: "Spiritual Counselling & Online Couples Coaching Packages",
+    title: "Online Spiritual Counselling & Couples Co-Coaching Services",
     description:
-      "Online spiritual counselling and relationship communication coaching for individuals and couples across Canada. Compare coaching packages from $100 CAD.",
+      "Individual spiritual counselling with Dave Gravis and couples and family co-coaching with Dave and Marni Oswald. 100% online via Zoom across Canada.",
   });
 }
 
 export default async function ServicesPage() {
-  const [s, d, services, packages] = await Promise.all([getSettings(), getPage("services"), getServices(), getPackages()]);
+  const [s, d, services] = await Promise.all([getSettings(), getPage("services"), getServices()]);
 
   return (
     <>
       <PageHero eyebrow={d.heroEyebrow as string} title={d.heroTitle as string} text={d.heroText as string} image={resolveImage(d.heroImage as string, IMG.lake)}>
-        <Link href="#packages" className="btn-primary">View Packages<ArrowRight className="h-4 w-4" aria-hidden /></Link>
+        <Link href="/pricing" className="btn-primary">View Pricing & Packages<ArrowRight className="h-4 w-4" aria-hidden /></Link>
         <a href={telHref(s.phone)} className="btn-outline"><Phone className="h-4 w-4" aria-hidden />{s.phone}</a>
       </PageHero>
 
@@ -48,7 +45,9 @@ export default async function ServicesPage() {
               </ImageReveal>
               <Reveal dir={reverse ? "left" : "right"}>
                 <span className="grid h-14 w-14 place-items-center rounded-2xl bg-forest text-gold"><Icon name={sv.icon} className="h-7 w-7" /></span>
-                <h2 className="h-section mt-6">{sv.title}</h2>
+                {sv.provider && <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-terra">{sv.provider}</p>}
+                <h2 className="h-section mt-2">{sv.title}</h2>
+                {sv.price && <p className="mt-3 inline-block rounded-full bg-sage-light px-4 py-1.5 font-semibold text-forest">{sv.price}</p>}
                 <p className="lead mt-5">{sv.description}</p>
                 {paragraphs(sv.approach).map((p) => <p key={p} className="mt-4 leading-relaxed text-ink/75">{p}</p>)}
                 <h3 className="mt-8 font-sans text-sm font-semibold uppercase tracking-widest text-terra">Areas of support</h3>
@@ -57,23 +56,15 @@ export default async function ServicesPage() {
                     <li key={p} className="flex items-center gap-3 text-ink/85"><Check className="h-5 w-5 shrink-0 text-forest" aria-hidden />{p}</li>
                   ))}
                 </ul>
-                <Link href={`/get-a-quote?interest=${interest}`} className="btn-primary mt-9">Request a Consultation<span className="sr-only"> for {sv.title}</span></Link>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <Link href={`/get-a-quote?interest=${interest}&package=free-consultation`} className="btn-primary">Book a Free Consultation<span className="sr-only"> for {sv.title}</span></Link>
+                  <Link href="/pricing" className="btn-outline">See Pricing</Link>
+                </div>
               </Reveal>
             </div>
           </section>
         );
       })}
-
-      <div className="bg-gradient-to-b from-cream to-beige/40">
-        <Packages id="packages" eyebrow="Sessions & Packages" title={d.packagesTitle as string} text={d.packagesText as string} packages={packages} detailed />
-      </div>
-
-      <section className="section pt-0">
-        <div className="container-x">
-          <Reveal><SectionHeading title={d.comparisonTitle as string} text="Only the details confirmed for each package are listed." center /></Reveal>
-          <Reveal className="mt-12"><Comparison packages={packages} /></Reveal>
-        </div>
-      </section>
 
       <section className="section bg-forest text-white">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">

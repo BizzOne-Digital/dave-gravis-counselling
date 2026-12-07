@@ -21,7 +21,7 @@ export async function generateMetadata() {
     path: "/about",
     title: "About Us — Faith-Informed Relationship Coaching in Canada",
     description:
-      "Meet Dave Gravis and Marni Oswald, a husband-and-wife team of Certified Relationship Coaches offering faith-based couples coaching and spiritual counselling online and in Hamilton, Ontario.",
+      "Meet Dave Gravis, founder of Dave Gravis Counselling, and Marni Oswald, co-founder of Two of Us Coaching. Certified Relationship Coaches offering faith-based counselling and co-coaching 100% online across Canada.",
   });
 }
 
@@ -81,7 +81,7 @@ export default async function AboutPage() {
       <section className="section relative overflow-hidden">
         <Ring className="-right-24 top-10 h-80 w-80" />
         <div className="container-x">
-          <Reveal><SectionHeading eyebrow="Meet Your Coaches" title="Dave Gravis & Marni Oswald" text="A husband-and-wife coaching team. Couples can work jointly with Dave and Marni, or individually with either coach." center /></Reveal>
+          <Reveal><SectionHeading eyebrow="Meet Your Coaches" title="Dave Gravis & Marni Oswald" text="Dave offers solo spiritual counselling; Dave and Marni co-coach couples and families together through Two of Us Coaching." center /></Reveal>
           <Stagger className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-2">
             {coaches.map((c) => <StaggerItem key={c.slug}><CoachCard c={c} full /></StaggerItem>)}
           </Stagger>

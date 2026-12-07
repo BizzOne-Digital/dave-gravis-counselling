@@ -35,7 +35,7 @@ export async function sendNotification(opts: { subject: string; heading: string;
     .join("");
   const html = `<div style="font-family:Arial,sans-serif;background:#FAF7F0;padding:24px">
   <div style="max-width:600px;margin:auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #F0E4D6">
-    <div style="background:#173F32;color:#fff;padding:20px 24px"><div style="font-size:20px;font-family:Georgia,serif">Two of Us Coaching</div><div style="color:#D6AE75;font-size:13px">${escapeHtml(opts.heading)}</div></div>
+    <div style="background:#173F32;color:#fff;padding:20px 24px"><div style="font-size:20px;font-family:Georgia,serif">Dave Gravis Counselling</div><div style="color:#D6AE75;font-size:13px">${escapeHtml(opts.heading)}</div></div>
     <table style="width:100%;border-collapse:separate;border-spacing:0 6px;padding:16px">${rows}</table>
     <p style="padding:0 24px 20px;color:#6b7a72;font-size:12px">Submitted via the website. Reply directly to this email to respond. Manage inquiries in the admin dashboard.</p>
   </div></div>`;

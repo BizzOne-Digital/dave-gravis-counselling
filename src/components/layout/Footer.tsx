@@ -28,8 +28,8 @@ export function Footer({ s, services }: { s: SettingsDTO; services: ServiceDTO[]
             {services.map((sv) => (
               <li key={sv.slug}><Link href={`/services#${sv.slug}`} className="transition hover:text-gold">{sv.title}</Link></li>
             ))}
-            <li><Link href="/services#packages" className="transition hover:text-gold">Coaching Packages</Link></li>
-            <li><Link href="/get-a-quote?package=free-consultation" className="transition hover:text-gold">Free Consultation</Link></li>
+            <li><Link href="/pricing" className="transition hover:text-gold">Pricing & Packages</Link></li>
+            <li><Link href="/get-a-quote?package=free-consultation" className="transition hover:text-gold">Book a Free Consultation</Link></li>
           </ul>
         </div>
         <div>

@@ -29,6 +29,8 @@ interface Orderable {
 
 export interface ServiceDTO extends Orderable {
   title: string;
+  provider: string;
+  price: string;
   icon: string;
   shortDescription: string;
   description: string;
@@ -38,7 +40,10 @@ export interface ServiceDTO extends Orderable {
   ctaLabel: string;
 }
 
+export type PackageGroup = "free" | "solo" | "joint";
+
 export interface PackageDTO extends Orderable {
+  group: PackageGroup;
   name: string;
   icon: string;
   priceLabel: string;
@@ -51,11 +56,6 @@ export interface PackageDTO extends Orderable {
   features: string[];
   ctaLabel: string;
   featured: boolean;
-  compareIntake: string;
-  compareExercises: string;
-  compareSupport: string;
-  compareReviews: string;
-  comparePriority: string;
 }
 
 export interface CoachDTO extends Orderable {
@@ -83,6 +83,7 @@ export interface InquiryDTO {
   package?: string;
   sessionType?: string;
   contactMethod?: string;
+  timezone?: string;
   subject?: string;
   message?: string;
   emailSent: boolean;

@@ -63,7 +63,9 @@ export function CoreServices({ d, services }: { d: PageData; services: ServiceDT
                   <span className="absolute bottom-5 left-6 grid h-14 w-14 place-items-center rounded-2xl bg-cream text-forest shadow-lift"><Icon name={s.icon} className="h-7 w-7" /></span>
                 </div>
                 <div className="flex flex-1 flex-col p-7 sm:p-9">
-                  <h3 className="text-2xl font-semibold sm:text-[1.7rem]">{s.title}</h3>
+                  {s.provider && <p className="text-xs font-semibold uppercase tracking-[0.18em] text-terra">{s.provider}</p>}
+                  <h3 className="mt-2 text-2xl font-semibold sm:text-[1.7rem]">{s.title}</h3>
+                  {s.price && <p className="mt-2 font-semibold text-forest">{s.price}</p>}
                   <p className="mt-4 leading-relaxed text-ink/80">{s.description}</p>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {s.points.map((p) => <li key={p} className="rounded-full bg-sage-light px-3.5 py-1.5 text-sm text-forest">{p}</li>)}
@@ -147,6 +149,73 @@ export function WhyChooseUs({ d }: { d: PageData }) {
             );
           })}
         </Stagger>
+      </div>
+    </section>
+  );
+}
+
+export function CoCoaching({ d }: { d: PageData }) {
+  return (
+    <section className="section relative overflow-hidden">
+      <Ring className="-right-20 top-16 h-72 w-72" />
+      <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <ImageReveal className="relative aspect-[4/5] overflow-hidden rounded-[28px] shadow-lift sm:aspect-[5/4] lg:aspect-[4/5]">
+          <Image src={d.coCoachImage as string} alt="Dave Gravis and Marni Oswald together" fill sizes="(min-width:1024px) 560px, 92vw" className="object-cover object-top" />
+        </ImageReveal>
+        <Reveal dir="right">
+          <p className="eyebrow">{d.coCoachEyebrow as string}</p>
+          <h2 className="h-section mt-4">{d.coCoachTitle as string}</h2>
+          <div className="lead mt-6 space-y-4">{paragraphs(d.coCoachText as string).map((p) => <p key={p}>{p}</p>)}</div>
+          <ul className="mt-8 space-y-3">
+            {((d.coCoachPoints as string[]) || []).map((p) => (
+              <li key={p} className="flex items-center gap-3 text-ink/85"><Check className="h-5 w-5 shrink-0 text-forest" aria-hidden />{p}</li>
+            ))}
+          </ul>
+          <Link href="/services" className="btn-primary mt-9">Explore Co-Coaching<ArrowRight className="h-4 w-4" aria-hidden /></Link>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** Compact two-column price list for the homepage. */
+export function PricingSummary({ d, packages }: { d: PageData; packages: PackageDTO[] }) {
+  const free = packages.find((p) => p.group === "free");
+  const cols = [
+    { title: "Dave Gravis Counselling", sub: "Solo · with Dave", items: packages.filter((p) => p.group === "solo") },
+    { title: "Two of Us Coaching", sub: "Joint · with Dave & Marni", items: packages.filter((p) => p.group === "joint") },
+  ];
+  return (
+    <section className="section">
+      <div className="container-x">
+        <Reveal><SectionHeading eyebrow={d.packagesEyebrow as string} title={d.packagesTitle as string} text={d.packagesText as string} center /></Reveal>
+        {free && (
+          <Reveal className="mx-auto mt-12 flex max-w-4xl flex-col items-center justify-between gap-5 rounded-[28px] bg-forest p-7 text-white sm:flex-row sm:p-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Start here</p>
+              <h3 className="mt-1 text-2xl font-semibold text-white">{free.name}</h3>
+              <p className="mt-1 text-white/80">{free.sessionDuration} via Zoom · {free.priceLabel} CAD</p>
+            </div>
+            <Link href="/get-a-quote?package=free-consultation" className="btn-primary shrink-0">{free.ctaLabel}</Link>
+          </Reveal>
+        )}
+        <Stagger className="mx-auto mt-8 grid max-w-4xl gap-6 md:grid-cols-2">
+          {cols.map((c) => (
+            <StaggerItem key={c.title} className="card p-7 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-terra">{c.sub}</p>
+              <h3 className="mt-2 text-2xl font-semibold">{c.title}</h3>
+              <ul className="mt-6 divide-y divide-beige">
+                {c.items.map((p) => (
+                  <li key={p.slug} className="flex items-baseline justify-between gap-4 py-3.5">
+                    <span><span className="block font-semibold text-forest">{p.name}</span><span className="text-sm text-ink/60">{p.sessions} · 60 min each</span></span>
+                    <span className="shrink-0 font-serif text-2xl font-semibold text-forest">{p.priceLabel}<span className="ml-1 font-sans text-xs text-ink/50">CAD</span></span>
+                  </li>
+                ))}
+              </ul>
+            </StaggerItem>
+          ))}
+        </Stagger>
+        <div className="mt-10 text-center"><Link href="/pricing" className="btn-outline">See Full Pricing & Policies<ArrowRight className="h-4 w-4" aria-hidden /></Link></div>
       </div>
     </section>
   );

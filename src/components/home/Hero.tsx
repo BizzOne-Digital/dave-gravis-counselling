@@ -44,7 +44,7 @@ export function Hero({ d, inset }: { d: PageData; inset: string }) {
           </Reveal>
           <Reveal delay={0.3} className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link href="/get-a-quote?package=free-consultation" className="btn-primary"><CalendarHeart className="h-5 w-5" aria-hidden />{d.heroPrimaryCta as string}</Link>
-            <Link href="/services" className="btn-outline group">{d.heroSecondaryCta as string}<ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden /></Link>
+            <Link href="/pricing" className="btn-outline group">{d.heroSecondaryCta as string}<ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden /></Link>
           </Reveal>
           <Reveal delay={0.4}>
             <ul className="mt-10 grid max-w-2xl grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">

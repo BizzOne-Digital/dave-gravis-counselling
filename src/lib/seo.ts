@@ -28,17 +28,17 @@ export function orgSchema(s: SettingsDTO, services: ServiceDTO[]) {
     "@type": "ProfessionalService",
     "@id": `${SITE_URL}/#organization`,
     name: s.businessName,
-    alternateName: "2 of Us Coaching",
+    alternateName: "Dave Gravis Counselling — Home of Two of Us Coaching",
     description: s.description,
     url: SITE_URL,
     telephone: `+1-${s.phone}`,
     email: s.email,
     foundingDate: s.established,
     areaServed: { "@type": "Country", name: "Canada" },
-    parentOrganization: { "@type": "Organization", name: "Dave Gravis Counselling" },
+    subOrganization: { "@type": "Organization", name: "Two of Us Coaching", alternateName: "2 of Us Coaching" },
     employee: [
-      { "@type": "Person", name: "Dave Gravis", jobTitle: "Spiritual Counsellor & Certified Relationship Coach" },
-      { "@type": "Person", name: "Marni Oswald", jobTitle: "Certified Relationship Coach" },
+      { "@type": "Person", name: "Dave Gravis", jobTitle: "Founder & Spiritual Counsellor" },
+      { "@type": "Person", name: "Marni Oswald", jobTitle: "Co-Founder & Certified Relationship Coach" },
     ],
   };
   return {

@@ -32,7 +32,7 @@ export function AdminShell({ email, children }: { email: string; children: React
     <nav aria-label="Admin" className="flex h-full flex-col">
       <div className="flex items-center gap-2 px-5 py-6">
         <HeartsMark className="h-8 w-10 text-sage" />
-        <div className="leading-tight"><p className="font-serif text-lg text-white">Two of Us</p><p className="text-xs text-white/60">Admin Dashboard</p></div>
+        <div className="leading-tight"><p className="font-serif text-lg text-white">Dave Gravis</p><p className="text-xs text-white/60">Admin Dashboard</p></div>
       </div>
       <ul className="flex-1 space-y-1 px-3">
         {NAV.map(({ href, label, I }) => {
@@ -57,7 +57,7 @@ export function AdminShell({ email, children }: { email: string; children: React
     <div className="min-h-screen bg-[#F4F2EC] font-sans">
       <aside className="fixed inset-y-0 left-0 hidden w-64 bg-forest-deep lg:block">{nav}</aside>
       <div className="sticky top-0 z-30 flex items-center justify-between bg-forest-deep px-4 py-3 lg:hidden">
-        <span className="font-serif text-white">Two of Us Admin</span>
+        <span className="font-serif text-white">Dave Gravis Admin</span>
         <button onClick={() => setOpen(true)} aria-label="Open admin menu" className="grid h-10 w-10 place-items-center rounded-lg bg-white/10 text-white"><Menu className="h-5 w-5" /></button>
       </div>
       {open && (

@@ -6,7 +6,7 @@ import { consultationSchema, contactSchema } from "@/lib/validation";
 import { rateLimit } from "@/lib/rate-limit";
 import { clientIp, hashKey } from "@/lib/request";
 import { sendNotification } from "@/lib/mail";
-import { QUOTE_PACKAGES, INTERESTS } from "@/config/site";
+import { QUOTE_PACKAGES, INTERESTS, TIMEZONES } from "@/config/site";
 
 export const runtime = "nodejs";
 const label = (list: readonly { value: string; label: string }[], v?: string) => list.find((i) => i.value === v)?.label || v;
@@ -55,6 +55,7 @@ export async function POST(req: NextRequest) {
       package: type === "consultation" ? label(QUOTE_PACKAGES, data.package as string) : undefined,
       sessionType: data.sessionType,
       contactMethod: data.contactMethod,
+      timezone: type === "consultation" ? label(TIMEZONES, data.timezone) : undefined,
       subject: data.subject,
       message: data.message || undefined,
       fingerprint,
@@ -69,10 +70,11 @@ export async function POST(req: NextRequest) {
         ["Name", doc.name],
         ["Email", doc.email],
         ["Phone", doc.phone ?? undefined],
-        ["Interested in", doc.interest ?? undefined],
+        ["Service", doc.interest ?? undefined],
         ["Package", doc.package ?? undefined],
-        ["Session type", doc.sessionType ?? undefined],
+        ["Sessions for", doc.sessionType ?? undefined],
         ["Preferred contact", doc.contactMethod ?? undefined],
+        ["Time zone", doc.timezone ?? undefined],
         ["Subject", doc.subject ?? undefined],
         ["Message", doc.message ?? undefined],
       ],

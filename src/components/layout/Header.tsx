@@ -41,7 +41,7 @@ export function Header({ name, subtitle, tagline, phone, mark }: { name: string;
             <Brand name={name} subtitle={subtitle} mark={mark} />
             <span className={cn("hidden h-10 w-px bg-forest/15 xl:block", scrolled && "xl:hidden")} />
             <p className={cn("hidden max-w-[340px] text-sm leading-snug text-ink/75 xl:block", scrolled && "xl:hidden")}>
-              {tagline} — Online Across Canada
+              {tagline} — 100% Online Across Canada
             </p>
           </div>
           <div className="flex items-center gap-3 lg:gap-5">

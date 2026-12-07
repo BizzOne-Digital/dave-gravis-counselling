@@ -22,6 +22,11 @@ async function upsertMany(model: mongoose.Model<any>, rows: { _id?: string; slug
     const r = await model.updateOne({ slug: row.slug }, { [op]: row }, { upsert: true });
     n += r.upsertedCount + (force ? r.modifiedCount : 0);
   }
+  if (force) {
+    // Reset mode: remove records that are no longer part of the default content.
+    const removed = await model.deleteMany({ slug: { $nin: rows.map((r) => r.slug) } });
+    if (removed.deletedCount) console.log(`  removed ${removed.deletedCount} outdated ${model.modelName} record(s)`);
+  }
   return n;
 }
 
@@ -33,6 +38,7 @@ async function main() {
   console.log(`Settings: ${s.upsertedCount ? "created" : force ? "reset" : "kept existing"}`);
 
   for (const [key, data] of Object.entries(DEFAULT_PAGES)) {
+    // Pages are replaced as a whole on --force so removed fields do not linger.
     const r = await PageContent.updateOne({ key }, { [op]: { key, data } }, { upsert: true });
     console.log(`Page "${key}": ${r.upsertedCount ? "created" : force ? "reset" : "kept existing"}`);
   }
