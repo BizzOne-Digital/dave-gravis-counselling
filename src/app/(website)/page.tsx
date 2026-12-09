@@ -24,6 +24,7 @@ export default async function HomePage() {
   ]);
   const page: PageData = {
     ...d,
+    established: s.established,
     heroImage: resolveImage(d.heroImage as string, IMG.heroDesktop),
     heroImageMobile: resolveImage(d.heroImageMobile as string, IMG.heroMobile),
     welcomeImage: resolveImage(d.welcomeImage as string, IMG.welcome),
@@ -48,7 +49,7 @@ export default async function HomePage() {
       <WhyChooseUs d={page} />
       <section className="section">
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <Reveal dir="left"><SectionHeading eyebrow={page.faqEyebrow as string} title={page.faqTitle as string} text={`Can’t find what you’re looking for? Call us at ${s.phone} — we’re happy to help.`} /></Reveal>
+          <Reveal dir="left"><SectionHeading eyebrow={page.faqEyebrow as string} title={page.faqTitle as string} text={(page.faqText as string) || `Can’t find what you’re looking for? Call or text us at ${s.phone}.`} /></Reveal>
           <Reveal dir="right"><FaqAccordion faqs={faqs} /></Reveal>
         </div>
       </section>

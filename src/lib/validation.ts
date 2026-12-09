@@ -13,7 +13,7 @@ export const consultationSchema = z.object({
   phone: z.string().trim().regex(phoneRe, "Please enter a valid phone number"),
   interest: z.enum(INTERESTS.map((i) => i.value) as [string, ...string[]], { error: "Please choose an option" }),
   package: z.enum(QUOTE_PACKAGES.map((p) => p.value) as [string, ...string[]], { error: "Please choose an option" }),
-  sessionType: z.enum(["individual", "couple", "family"], { error: "Please choose who the sessions are for" }),
+  sessionType: z.enum(["individual", "couple"], { error: "Please choose who the sessions are for" }),
   contactMethod: z.enum(["phone", "text", "email"], { error: "Please choose a contact method" }),
   timezone: z.enum(TIMEZONES.map((t) => t.value) as [string, ...string[]], { error: "Please choose your time zone" }),
   message: z.string().trim().max(600, "Please keep your message under 600 characters").optional().or(z.literal("")),

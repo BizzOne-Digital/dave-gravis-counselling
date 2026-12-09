@@ -80,10 +80,9 @@ export function QuoteForm({ phone, defaultPackage, defaultInterest }: { phone: s
 
       <fieldset aria-describedby={errors.sessionType ? "sessionType-err" : undefined}>
         <legend className="field-label">Sessions Are For <span aria-hidden className="text-terra">*</span></legend>
-        <div className="grid grid-cols-3 gap-3">
-          <label className="choice"><input type="radio" value="individual" className="accent-forest" {...register("sessionType")} />Me</label>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="choice"><input type="radio" value="individual" className="accent-forest" {...register("sessionType")} />Individual</label>
           <label className="choice"><input type="radio" value="couple" className="accent-forest" {...register("sessionType")} />Couple</label>
-          <label className="choice"><input type="radio" value="family" className="accent-forest" {...register("sessionType")} />Family</label>
         </div>
         <FieldError id="sessionType-err" msg={errors.sessionType?.message} />
       </fieldset>

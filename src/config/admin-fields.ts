@@ -97,6 +97,7 @@ export const PAGE_LABELS: Record<string, string> = {
   home: "Home",
   about: "About Us",
   services: "Services",
+  why: "Why Co-Coaching?",
   pricing: "Pricing & Packages",
   faq: "FAQ",
   quote: "Book a Consultation",

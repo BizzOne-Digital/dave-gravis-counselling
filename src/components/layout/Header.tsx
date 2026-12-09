@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Phone, Menu, X, CalendarHeart } from "lucide-react";
+import { Phone, Menu, X, CalendarHeart, ChevronDown } from "lucide-react";
 import { NAV, telHref } from "@/config/site";
 import { Brand } from "@/components/shared/BrandMark";
 import { cn } from "@/lib/utils";
@@ -71,16 +71,31 @@ export function Header({ name, subtitle, tagline, phone, mark }: { name: string;
 
       {/* Main nav */}
       <nav aria-label="Main" className="hidden bg-forest lg:block">
-        <ul className="container-x flex h-12 items-center justify-center gap-12">
+        <ul className="container-x flex h-12 items-center justify-center gap-9 xl:gap-11">
           {NAV.map((n) => (
-            <li key={n.href}>
+            <li key={n.href} className={cn(n.children && "group relative")}>
               <Link
                 href={n.href}
                 aria-current={active(n.href) ? "page" : undefined}
-                className={cn("link-underline text-[15px] font-medium transition-colors", active(n.href) ? "text-gold" : "text-white/90 hover:text-white")}
+                aria-haspopup={n.children ? "true" : undefined}
+                className={cn("link-underline inline-flex items-center gap-1 text-[15px] font-medium transition-colors", active(n.href) ? "text-gold" : "text-white/90 hover:text-white")}
               >
                 {n.label}
+                {n.children && <ChevronDown className="h-4 w-4 transition-transform duration-300 group-focus-within:rotate-180 group-hover:rotate-180" aria-hidden />}
               </Link>
+              {n.children && (
+                <div className="invisible absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-3 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul className="overflow-hidden rounded-2xl border border-beige bg-cream p-2 shadow-lift">
+                    {n.children.map((c) => (
+                      <li key={c.href}>
+                        <Link href={c.href} className="block rounded-xl px-4 py-3 text-sm font-semibold text-forest transition hover:bg-sage-light focus-visible:bg-sage-light">
+                          {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -98,7 +113,7 @@ export function Header({ name, subtitle, tagline, phone, mark }: { name: string;
             <motion.nav
               id="mobile-nav"
               aria-label="Mobile"
-              className="fixed inset-y-0 right-0 z-50 flex w-[86%] max-w-sm flex-col bg-forest p-6 text-white shadow-2xl lg:hidden"
+              className="fixed inset-y-0 right-0 z-50 flex w-[86%] max-w-sm flex-col overflow-y-auto bg-forest p-6 text-white shadow-2xl lg:hidden"
               initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 260 }}
             >
@@ -107,22 +122,31 @@ export function Header({ name, subtitle, tagline, phone, mark }: { name: string;
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <ul className="mt-6 space-y-1">
+              <ul className="mt-4 space-y-0.5">
                 {NAV.map((n, i) => (
                   <motion.li key={n.href} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i + 0.1 }}>
                     <Link
                       href={n.href}
                       aria-current={active(n.href) ? "page" : undefined}
-                      className={cn("block rounded-xl px-4 py-3.5 font-serif text-2xl", active(n.href) ? "bg-white/10 text-gold" : "hover:bg-white/5")}
+                      className={cn("block rounded-xl px-4 py-3 font-serif text-2xl", active(n.href) ? "bg-white/10 text-gold" : "hover:bg-white/5")}
                     >
                       {n.label}
                     </Link>
+                    {n.children && (
+                      <ul className="mb-2 ml-4 border-l border-white/15 pl-3">
+                        {n.children.map((c) => (
+                          <li key={c.href}>
+                            <Link href={c.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 text-sm text-white/80 hover:bg-white/5 hover:text-white">{c.label}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </motion.li>
                 ))}
               </ul>
-              <div className="mt-auto space-y-3">
+              <div className="mt-auto space-y-3 pt-6">
                 <Link href="/get-a-quote?package=free-consultation" className="btn-primary w-full">Book a Free Consultation</Link>
-                <a href={telHref(phone)} className="btn-ghost-light w-full"><Phone className="h-4 w-4" /> Call {phone}</a>
+                <a href={telHref(phone)} className="btn-ghost-light w-full"><Phone className="h-4 w-4" /> Call or Text {phone}</a>
               </div>
             </motion.nav>
           </>

@@ -37,7 +37,7 @@ export function orgSchema(s: SettingsDTO, services: ServiceDTO[]) {
     areaServed: { "@type": "Country", name: "Canada" },
     subOrganization: { "@type": "Organization", name: "Two of Us Coaching", alternateName: "2 of Us Coaching" },
     employee: [
-      { "@type": "Person", name: "Dave Gravis", jobTitle: "Founder & Spiritual Counsellor" },
+      { "@type": "Person", name: "Dave Gravis", jobTitle: "Founder, Certified Relationship Coach & Spiritual Counsellor" },
       { "@type": "Person", name: "Marni Oswald", jobTitle: "Co-Founder & Certified Relationship Coach" },
     ],
   };

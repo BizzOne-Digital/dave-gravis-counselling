@@ -37,7 +37,7 @@ export default async function ContactPage() {
               <a href={telHref(s.phone)} className="group flex items-center gap-5 rounded-[28px] bg-forest p-7 text-white shadow-lift transition hover:-translate-y-1">
                 <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-terra"><Phone className="h-7 w-7" aria-hidden /></span>
                 <span>
-                  <span className="block text-xs font-semibold uppercase tracking-widest text-gold">Preferred — call us</span>
+                  <span className="block text-xs font-semibold uppercase tracking-widest text-gold">Call or text us</span>
                   <span className="mt-1 block font-serif text-3xl">{s.phone}</span>
                   <span className="text-sm text-white/75">The quickest way to reach us</span>
                 </span>

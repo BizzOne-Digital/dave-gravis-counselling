@@ -15,7 +15,7 @@ export function CtaBanner({ title, text, image, phone }: { title: string; text: 
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85">{text}</p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/get-a-quote?package=free-consultation" className="btn-primary"><CalendarHeart className="h-5 w-5" aria-hidden /> Book a Free Consultation</Link>
-            <a href={telHref(phone)} className="btn-ghost-light"><Phone className="h-5 w-5" aria-hidden /> Call {phone}</a>
+            <a href={telHref(phone)} className="btn-ghost-light"><Phone className="h-5 w-5" aria-hidden /> Call or Text {phone}</a>
           </div>
         </Reveal>
       </div>

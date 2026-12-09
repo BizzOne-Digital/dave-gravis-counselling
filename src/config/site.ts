@@ -1,13 +1,33 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://twoofuscoaching.ca").replace(/\/$/, "");
 
-export const NAV = [
+export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
+
+export const NAV: NavItem[] = [
+  { href: "/", label: "Home" },
+  {
+    href: "/services",
+    label: "Services",
+    children: [
+      { href: "/services#spiritual-counselling", label: "Individual Spiritual Counselling" },
+      { href: "/services#premarital-co-coaching", label: "Premarital Co-Coaching" },
+      { href: "/services#relationship-co-coaching", label: "Marital & Relationship Co-Coaching" },
+    ],
+  },
+  { href: "/why-co-coaching", label: "Why Co-Coaching?" },
+  { href: "/about", label: "About Us" },
+  { href: "/pricing", label: "Pricing & Packages" },
+  { href: "/faq", label: "FAQ" },
+];
+
+export const FOOTER_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
+  { href: "/why-co-coaching", label: "Why Co-Coaching?" },
   { href: "/pricing", label: "Pricing & Packages" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
-] as const;
+];
 
 export const QUOTE_PACKAGES = [
   { value: "free-consultation", label: "Free 15-Minute Consultation" },
@@ -22,8 +42,8 @@ export const QUOTE_PACKAGES = [
 
 export const INTERESTS = [
   { value: "spiritual", label: "Individual Spiritual Counselling (Dave — Solo)" },
-  { value: "relationship", label: "Couples & Relationship Co-Coaching (Joint)" },
-  { value: "family", label: "Family Dynamics Co-Coaching (Joint)" },
+  { value: "premarital", label: "Premarital Co-Coaching (Dave & Marni — Joint)" },
+  { value: "relationship", label: "Marital & Relationship Co-Coaching (Dave & Marni — Joint)" },
   { value: "not-sure", label: "Not Sure Yet" },
 ] as const;
 

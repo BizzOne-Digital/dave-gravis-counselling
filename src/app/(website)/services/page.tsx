@@ -36,7 +36,7 @@ export default async function ServicesPage() {
 
       {services.map((sv, i) => {
         const reverse = i % 2 === 1;
-        const interest = sv.slug.includes("spirit") ? "spiritual" : sv.slug.includes("relation") ? "relationship" : sv.slug.includes("family") ? "family" : "not-sure";
+        const interest = sv.slug.includes("spirit") ? "spiritual" : sv.slug.includes("premarital") ? "premarital" : sv.slug.includes("relation") ? "relationship" : "not-sure";
         return (
           <section key={sv.slug} id={sv.slug} className={cn("section scroll-mt-32", reverse && "bg-sage-light/60")}>
             <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">

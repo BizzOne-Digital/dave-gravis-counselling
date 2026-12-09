@@ -36,9 +36,7 @@ export function CoachCard({ c, full = false }: { c: CoachDTO; full?: boolean }) 
             <a href={c.certificationUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-forest underline-offset-4 hover:underline">
               View certification <ExternalLink className="h-4 w-4" aria-hidden /><span className="sr-only">(opens in a new tab)</span>
             </a>
-          ) : (
-            <p className="text-sm italic text-ink/50">Certification link coming soon</p>
-          )}
+          ) : null}
         </div>
       </div>
     </article>

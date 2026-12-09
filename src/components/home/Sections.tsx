@@ -25,7 +25,7 @@ export function Welcome({ d }: { d: PageData }) {
             </div>
           </Reveal>
           <div className="absolute -left-4 -top-4 hidden rounded-2xl bg-forest px-5 py-4 text-white shadow-lift sm:block">
-            <p className="font-serif text-3xl text-gold">2015</p>
+            <p className="font-serif text-3xl text-gold">{(d.established as string) || "2025"}</p>
             <p className="text-xs uppercase tracking-widest text-white/80">Established</p>
           </div>
         </div>
@@ -35,11 +35,15 @@ export function Welcome({ d }: { d: PageData }) {
           <p className="mt-5 font-serif text-lg italic text-terra">{d.welcomeSubtitle as string}</p>
           <div className="lead mt-5 space-y-4">{paragraphs(d.welcomeText as string).map((p) => <p key={p}>{p}</p>)}</div>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {(d.welcomePoints as string[]).map((p) => (
-              <li key={p} className="flex items-center gap-3 rounded-xl border border-beige bg-white px-4 py-3 text-sm font-medium">
-                <Check className="h-5 w-5 shrink-0 text-forest" aria-hidden />{p}
-              </li>
-            ))}
+            {(d.welcomePoints as string[]).map((p) => {
+              const [t, sub] = splitPair(p);
+              return (
+                <li key={p} className="flex items-start gap-3 rounded-xl border border-beige bg-white px-4 py-3 text-sm">
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-forest" aria-hidden />
+                  <span><span className="block font-semibold text-forest">{t}</span>{sub && <span className="text-ink/65">{sub}</span>}</span>
+                </li>
+              );
+            })}
           </ul>
           <Link href="/about" className="btn-primary mt-9">{d.welcomeCta as string}<ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </Reveal>
@@ -171,7 +175,7 @@ export function CoCoaching({ d }: { d: PageData }) {
               <li key={p} className="flex items-center gap-3 text-ink/85"><Check className="h-5 w-5 shrink-0 text-forest" aria-hidden />{p}</li>
             ))}
           </ul>
-          <Link href="/services" className="btn-primary mt-9">Explore Co-Coaching<ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          <Link href="/why-co-coaching" className="btn-primary mt-9">{(d.coCoachCta as string) || "Explore How Co-Coaching Works"}<ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </Reveal>
       </div>
     </section>
@@ -183,7 +187,7 @@ export function PricingSummary({ d, packages }: { d: PageData; packages: Package
   const free = packages.find((p) => p.group === "free");
   const cols = [
     { title: "Dave Gravis Counselling", sub: "Solo · with Dave", items: packages.filter((p) => p.group === "solo") },
-    { title: "Two of Us Coaching", sub: "Joint · with Dave & Marni", items: packages.filter((p) => p.group === "joint") },
+    { title: "Two of Us Coaching", sub: "Joint · with Dave & Marni · Individuals & Couples", items: packages.filter((p) => p.group === "joint") },
   ];
   return (
     <section className="section">
@@ -207,7 +211,7 @@ export function PricingSummary({ d, packages }: { d: PageData; packages: Package
               <ul className="mt-6 divide-y divide-beige">
                 {c.items.map((p) => (
                   <li key={p.slug} className="flex items-baseline justify-between gap-4 py-3.5">
-                    <span><span className="block font-semibold text-forest">{p.name}</span><span className="text-sm text-ink/60">{p.sessions} · 60 min each</span></span>
+                    <span><span className="block font-semibold text-forest">{p.name}</span><span className="text-sm text-ink/60">{p.sessions} · 60 min{p.sessions.startsWith("1 ") ? "" : " each"}{(() => { const sv = p.features.find((f) => f.startsWith("Save")); return sv ? <strong className="ml-2 text-terra">{sv}</strong> : null; })()}</span></span>
                     <span className="shrink-0 font-serif text-2xl font-semibold text-forest">{p.priceLabel}<span className="ml-1 font-sans text-xs text-ink/50">CAD</span></span>
                   </li>
                 ))}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
-import { NAV, telHref } from "@/config/site";
+import { FOOTER_LINKS, telHref } from "@/config/site";
 import { Brand } from "@/components/shared/BrandMark";
 import { PrivacyDialog } from "./PrivacyDialog";
 import type { SettingsDTO, ServiceDTO } from "@/types";
@@ -15,9 +15,9 @@ export function Footer({ s, services }: { s: SettingsDTO; services: ServiceDTO[]
           <p className="mt-6 max-w-sm leading-relaxed">{s.footerText}</p>
         </div>
         <div>
-          <h2 className="font-serif text-lg text-white">Explore</h2>
+          <h2 className="font-serif text-lg text-white">Quick Links</h2>
           <ul className="mt-5 space-y-3">
-            {NAV.map((n) => (
+            {FOOTER_LINKS.map((n) => (
               <li key={n.href}><Link href={n.href} className="transition hover:text-gold">{n.label}</Link></li>
             ))}
           </ul>
@@ -35,7 +35,7 @@ export function Footer({ s, services }: { s: SettingsDTO; services: ServiceDTO[]
         <div>
           <h2 className="font-serif text-lg text-white">Get in Touch</h2>
           <ul className="mt-5 space-y-4">
-            <li><a href={telHref(s.phone)} className="flex items-center gap-3 font-semibold text-white transition hover:text-gold"><Phone className="h-4 w-4 text-gold" aria-hidden />{s.phone}</a></li>
+            <li><a href={telHref(s.phone)} className="flex items-center gap-3 font-semibold text-white transition hover:text-gold"><Phone className="h-4 w-4 text-gold" aria-hidden />Phone / Text: {s.phone}</a></li>
             <li><a href={`mailto:${s.email}`} className="flex items-center gap-3 break-all transition hover:text-gold"><Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden />{s.email}</a></li>
             <li className="flex items-start gap-3"><MapPin className="mt-1 h-4 w-4 shrink-0 text-gold" aria-hidden />{s.serviceArea}</li>
           </ul>

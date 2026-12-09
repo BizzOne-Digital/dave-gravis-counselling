@@ -42,7 +42,7 @@ export function FaqAccordion({ faqs }: { faqs: FaqDTO[] }) {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="px-6 pb-6 leading-relaxed text-ink/80 sm:px-8">{f.answer}</p>
+                  <p className="whitespace-pre-line px-6 pb-6 leading-relaxed text-ink/80 sm:px-8">{f.answer}</p>
                 </motion.div>
               )}
             </AnimatePresence>
