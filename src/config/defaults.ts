@@ -25,9 +25,9 @@ export const IMG = {
   social: L("19-social-sharing-image.webp"),
   logo: L("20-logo-brand-mark.png"),
   // Real client photos (Dave & Marni)
-  dave: L("client/dave-gravis-2026.webp"),
-  marni: L("client/marni-oswald-2026.webp"),
-  beach: L("client/dave-marni-beach-2026.webp"),
+  dave: L("client/dave-gravis-v3.webp"),
+  marni: L("client/marni-oswald-v3.webp"),
+  beach: L("client/dave-marni-beach-v3.webp"),
   wedding: L("client/wedding-2026.webp"),
   rocks: L("client/together-rocks-2026.webp"),
   certRelationship: L("client/cert-relationship-coach-2026.webp"),
