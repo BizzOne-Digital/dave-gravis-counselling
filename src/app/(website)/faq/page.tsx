@@ -32,7 +32,7 @@ export default async function FaqPage() {
   return (
     <>
       <JsonLd data={ld} />
-      <PageHero eyebrow={d.heroEyebrow as string} title={d.heroTitle as string} text={d.heroText as string} image={resolveImage(d.heroImage as string, IMG.journal)} />
+      <PageHero eyebrow={d.heroEyebrow as string} title={d.heroTitle as string} text={d.heroText as string} image={resolveImage(d.heroImage as string, IMG.faqDove)} hideImageOnMobile />
       <section className="section pt-12">
         <div className="container-x mx-auto max-w-4xl">
           <Reveal><FaqAccordion faqs={faqs} /></Reveal>
