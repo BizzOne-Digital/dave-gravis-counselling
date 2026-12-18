@@ -346,7 +346,7 @@ export const DEFAULT_PAGES: Record<string, PageData> = {
     ],
     methodTitle: "How Co-Coaching Works: The Narrator & The Chorus",
     methodText:
-      "In traditional solo counselling, one practitioner has to carry the entire conversation alone — asking questions, tracking the narrative, watching body language, and keeping both partners balanced all at once. At Two of Us Coaching, Dave and Marni work together using a dynamic inspired by classic storytelling: the Narrator and the Chorus.",
+      "In traditional coaching, one practitioner has to carry the entire conversation alone — asking questions, tracking the narrative, watching body language, and keeping both partners balanced all at once. At Two of Us Coaching, Dave and Marni work together using a dynamic inspired by classic storytelling: the Narrator and the Chorus.",
     methodImage: IMG.rocks,
     pillars: [
       "One Coach Leads the Conversation (The Narrator) | While one coach actively guides the dialogue, asks clarifying questions, and helps unpack the issue at hand, the conversation stays focused, structured, and forward-moving.",
